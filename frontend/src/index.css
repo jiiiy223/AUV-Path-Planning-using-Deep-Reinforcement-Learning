@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { color: #cfe3f1; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.panel { @apply bg-abyss-900/85 border border-abyss-700 rounded-lg backdrop-blur; }
+.panel-title { @apply text-[11px] uppercase tracking-[0.14em] text-sky-300/70 font-semibold; }
+.btn { @apply px-3 py-1.5 rounded-md text-sm font-medium border border-abyss-600 bg-abyss-800 hover:bg-abyss-700 transition disabled:opacity-40; }
+.btn-primary { @apply bg-sonar-500/90 hover:bg-sonar-400 border-sonar-400 text-abyss-950; }
+.btn-danger { @apply bg-red-500/80 hover:bg-red-500 border-red-400 text-white; }
+.input { @apply bg-abyss-950 border border-abyss-600 rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-sonar-400; }
+.label { @apply text-xs text-slate-400; }
+.mono { @apply font-mono tabular-nums; }
+table.data th { @apply text-left text-[11px] uppercase tracking-wider text-slate-400 font-semibold py-2 px-2 border-b border-abyss-700; }
+table.data td { @apply py-1.5 px-2 border-b border-abyss-800 text-sm; }
