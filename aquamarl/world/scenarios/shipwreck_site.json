@@ -1,0 +1,152 @@
+{
+ "name": "shipwreck_site",
+ "description": "Uneven seabed with a broken wreck (hull sections, mast) and scattered rocks.",
+ "world": {
+  "bounds": [
+   -25,
+   25,
+   -25,
+   25
+  ],
+  "water_depth": 22.0,
+  "resolution": 0.5,
+  "seabed": {
+   "type": "uneven",
+   "seed": 5,
+   "amplitude": 1.5
+  }
+ },
+ "current": {
+  "speed_range": [
+   0.05,
+   0.3
+  ],
+  "random_heading": true,
+  "profile": "power"
+ },
+ "comms": {
+  "mode": "range",
+  "range_m": 8.0,
+  "period_steps": 1,
+  "delay_steps": 0,
+  "loss_prob": 0.0
+ },
+ "obstacles": [
+  {
+   "kind": "box",
+   "position": [
+    3,
+    2,
+    20.0
+   ],
+   "size": [
+    9,
+    3.2,
+    3.0
+   ],
+   "yaw": 0.5,
+   "visual": "wreck_hull",
+   "name": "hull_bow",
+   "on_seabed": true
+  },
+  {
+   "kind": "box",
+   "position": [
+    -5,
+    -2.5,
+    20.3
+   ],
+   "size": [
+    6,
+    3.0,
+    2.6
+   ],
+   "yaw": 0.8,
+   "visual": "wreck_hull",
+   "name": "hull_stern",
+   "on_seabed": true
+  },
+  {
+   "kind": "cylinder",
+   "position": [
+    1.5,
+    1.2,
+    15.5
+   ],
+   "size": [
+    0.25,
+    7
+   ],
+   "visual": "mast",
+   "name": "mast",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    8,
+    -6,
+    21.0
+   ],
+   "size": [
+    1.3
+   ],
+   "visual": "boulder",
+   "name": "rock_a",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    -8,
+    6,
+    21.0
+   ],
+   "size": [
+    1.0
+   ],
+   "visual": "rock",
+   "name": "rock_b",
+   "on_seabed": true
+  }
+ ],
+ "task_region": [
+  [
+   -8,
+   8
+  ],
+  [
+   -8,
+   8
+  ],
+  [
+   9,
+   16
+  ]
+ ],
+ "spawn_region": [
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   10,
+   11
+  ]
+ ],
+ "vehicles": [
+  {
+   "id": "auv0",
+   "position": [
+    0,
+    0,
+    10.5
+   ],
+   "yaw": 0
+  }
+ ]
+}

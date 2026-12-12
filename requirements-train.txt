@@ -1,0 +1,7 @@
+# Headless training / notebooks (Colab already ships torch, numpy, scipy, pandas, matplotlib)
+numba>=0.59
+gymnasium>=0.29
+stable-baselines3>=2.3
+pettingzoo>=1.24
+pandas
+matplotlib

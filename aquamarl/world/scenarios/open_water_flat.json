@@ -1,0 +1,73 @@
+{
+ "name": "open_water_flat",
+ "description": "Sandy, almost flat seabed at 20 m, no obstacles. Closest to the original notebook tasks.",
+ "world": {
+  "bounds": [
+   -25,
+   25,
+   -25,
+   25
+  ],
+  "water_depth": 20.0,
+  "resolution": 0.5,
+  "seabed": {
+   "type": "sandy",
+   "seed": 3
+  }
+ },
+ "current": {
+  "speed_range": [
+   0.0,
+   0.3
+  ],
+  "random_heading": true,
+  "profile": "uniform"
+ },
+ "comms": {
+  "mode": "range",
+  "range_m": 8.0,
+  "period_steps": 1,
+  "delay_steps": 0,
+  "loss_prob": 0.0
+ },
+ "obstacles": [],
+ "task_region": [
+  [
+   -4,
+   4
+  ],
+  [
+   -4,
+   4
+  ],
+  [
+   3,
+   9
+  ]
+ ],
+ "spawn_region": [
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   5.5,
+   6.5
+  ]
+ ],
+ "vehicles": [
+  {
+   "id": "auv0",
+   "position": [
+    0,
+    0,
+    6
+   ],
+   "yaw": 0
+  }
+ ]
+}

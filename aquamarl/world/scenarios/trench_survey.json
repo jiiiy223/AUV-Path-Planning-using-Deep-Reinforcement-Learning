@@ -1,0 +1,79 @@
+{
+ "name": "trench_survey",
+ "description": "Survey across a trench; strong surface current with a 1/7-power boundary layer.",
+ "world": {
+  "bounds": [
+   -25,
+   25,
+   -25,
+   25
+  ],
+  "water_depth": 18.0,
+  "resolution": 0.5,
+  "seabed": {
+   "type": "trench",
+   "seed": 2,
+   "trench_depth": 10,
+   "width": 6,
+   "amplitude": 1.5
+  }
+ },
+ "current": {
+  "speed_range": [
+   0.1,
+   0.4
+  ],
+  "random_heading": true,
+  "profile": "power",
+  "variation_time_constant": 20,
+  "variation_speed_std": 0.05,
+  "variation_heading_std": 0.2
+ },
+ "comms": {
+  "mode": "range",
+  "range_m": 6.0,
+  "period_steps": 1,
+  "delay_steps": 2,
+  "loss_prob": 0.15
+ },
+ "obstacles": [],
+ "task_region": [
+  [
+   -8,
+   8
+  ],
+  [
+   -8,
+   8
+  ],
+  [
+   6,
+   18
+  ]
+ ],
+ "spawn_region": [
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   7,
+   8
+  ]
+ ],
+ "vehicles": [
+  {
+   "id": "auv0",
+   "position": [
+    0,
+    0,
+    7.5
+   ],
+   "yaw": 0
+  }
+ ]
+}

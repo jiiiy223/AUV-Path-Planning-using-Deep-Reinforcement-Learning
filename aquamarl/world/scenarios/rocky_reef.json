@@ -1,0 +1,221 @@
+{
+ "name": "rocky_reef",
+ "description": "Rocky seabed with boulders and two pillars; current increases toward the surface.",
+ "world": {
+  "bounds": [
+   -25,
+   25,
+   -25,
+   25
+  ],
+  "water_depth": 20.0,
+  "resolution": 0.5,
+  "seabed": {
+   "type": "rocky",
+   "seed": 7,
+   "amplitude": 2.5
+  }
+ },
+ "current": {
+  "speed_range": [
+   0.05,
+   0.35
+  ],
+  "random_heading": true,
+  "profile": "linear",
+  "bottom_ratio": 0.3,
+  "variation_time_constant": 30,
+  "variation_speed_std": 0.03,
+  "variation_heading_std": 0.15
+ },
+ "comms": {
+  "mode": "range",
+  "range_m": 8.0,
+  "period_steps": 1,
+  "delay_steps": 0,
+  "loss_prob": 0.0
+ },
+ "obstacles": [
+  {
+   "kind": "sphere",
+   "position": [
+    5,
+    4,
+    17.5
+   ],
+   "size": [
+    1.6
+   ],
+   "visual": "boulder",
+   "name": "rock0",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    -6,
+    3,
+    17.0
+   ],
+   "size": [
+    1.3
+   ],
+   "visual": "boulder",
+   "name": "rock1",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    3,
+    -7,
+    17.8
+   ],
+   "size": [
+    1.1
+   ],
+   "visual": "rock",
+   "name": "rock2",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    -4,
+    -5,
+    17.2
+   ],
+   "size": [
+    1.8
+   ],
+   "visual": "boulder",
+   "name": "rock3",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    9,
+    -2,
+    17.6
+   ],
+   "size": [
+    0.9
+   ],
+   "visual": "rock",
+   "name": "rock4",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    -9,
+    -1,
+    17.4
+   ],
+   "size": [
+    1.0
+   ],
+   "visual": "rock",
+   "name": "rock5",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    0,
+    8,
+    17.5
+   ],
+   "size": [
+    1.2
+   ],
+   "visual": "rock",
+   "name": "rock6",
+   "on_seabed": true
+  },
+  {
+   "kind": "sphere",
+   "position": [
+    7,
+    8,
+    17.7
+   ],
+   "size": [
+    0.8
+   ],
+   "visual": "rock",
+   "name": "rock7",
+   "on_seabed": true
+  },
+  {
+   "kind": "cylinder",
+   "position": [
+    -2,
+    6,
+    12
+   ],
+   "size": [
+    0.6,
+    14
+   ],
+   "visual": "pillar",
+   "name": "pillar_a",
+   "on_seabed": true
+  },
+  {
+   "kind": "cylinder",
+   "position": [
+    6,
+    -5,
+    12
+   ],
+   "size": [
+    0.6,
+    14
+   ],
+   "visual": "pillar",
+   "name": "pillar_b",
+   "on_seabed": true
+  }
+ ],
+ "task_region": [
+  [
+   -8,
+   8
+  ],
+  [
+   -8,
+   8
+  ],
+  [
+   6,
+   13
+  ]
+ ],
+ "spawn_region": [
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   8,
+   9
+  ]
+ ],
+ "vehicles": [
+  {
+   "id": "auv0",
+   "position": [
+    0,
+    0,
+    8.5
+   ],
+   "yaw": 0
+  }
+ ]
+}

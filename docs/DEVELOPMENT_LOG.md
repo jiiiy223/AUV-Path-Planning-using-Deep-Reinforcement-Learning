@@ -1,0 +1,9 @@
+# Development log (phase 1–6 build)
+
+1. **Dynamics.** Ported the UWSim Girona500 model into a batched NumPy engine. Validated against the scalar reference (< 1e-9).
+2. **World.** Added height-map terrain (6 generators), SDF obstacles, a penalty contact model, currents, sonar and acoustic comms. The wall test showed that a thrusting AUV pinned against a frictionless wall pitches up and slides up it. That is physically consistent, so the test now checks penetration instead of a fixed stop position.
+3. **Performance.** The NumPy contact path took 15–38 ms per step (32 envs × 3 AUVs). A precise broad-phase, then Numba kernels for integration + contacts and for sonar, brought it to **1.7–3 ms**. Numba equals NumPy to < 1e-6, contacts included.
+4. **Tasks and episode sampling.** Fixed impossible spawn placements (3 AUVs, 1.8 m apart, in a 3 × 3 m box) by resampling whole groups and enlarging spawn regions. Per-episode seeds make stochastic parts (turbulence, packet loss, noise) reproducible.
+5. **Learners.** Ported the MAPPO/QMIX/VDN/IQL code from the MARL notebook unchanged, plus D3QN and PPO (SB3). MAPPO reached 91% on the full-physics rocky reef in 4M steps (14 min); PPO reached 100% in 1.5M steps (3 min).
+6. **Backend.** Simulation thread with lock-safe lifecycle; the current heading from configuration is now respected (found by an API test).
+7. **Dashboard.** Two rendering bugs were found in screenshots and fixed. (a) A transmission (glass) material produced NaNs inside post-processing; it was replaced. (b) Some scenes produced NaN/Inf pixels that bloom spread over the whole frame; the effect buffer is now 8-bit. Coverage telemetry originally measured each AUV against "its" target index; it now reports per-survey-point coverage, because the MARL team chooses its own assignment.

@@ -1,0 +1,34 @@
+=== PPO analysis: results/ppo_dynamic ===
+Episodes: 313 | updates: 58 | environment steps: 30053
+Average episode length: 95 steps
+
+Training episodes (exploration still on):
+  success rate  overall 14% | last 50: 24%
+  collision rate overall 54% | last 50: 60%
+  mean reward last 50: 67.9
+  success by third of training: 2% -> 15% -> 25%
+  first success at episode 68
+
+Greedy evaluations (fixed layouts, no exploration):
+  update   5 (step   2917): reward    -41.7 | success 0% | collision 100%
+  update  10 (step   5477): reward    -41.7 | success 0% | collision 100%
+  update  15 (step   8037): reward    -41.7 | success 0% | collision 100%
+  update  20 (step  10597): reward    -41.7 | success 0% | collision 100%
+  update  25 (step  13157): reward    -41.7 | success 0% | collision 100%
+  update  30 (step  15717): reward    -41.7 | success 0% | collision 100%
+  update  35 (step  18277): reward    -41.7 | success 0% | collision 100%
+  update  40 (step  20837): reward    -41.7 | success 0% | collision 100%
+  update  45 (step  23397): reward    -41.7 | success 0% | collision 100%
+  update  50 (step  25957): reward     56.3 | success 33% | collision 67%
+  update  55 (step  28517): reward    -25.3 | success 0% | collision 100%
+  best: update 50 (success 33%, reward 56.3)
+
+PPO health signals:
+  entropy        start 1.94 -> now 1.61   (uniform over 7 actions = 1.95)
+  approx KL      mean 0.0016 (target about 0.01-0.03)
+  clip fraction  mean 0.01 (healthy about 0.05-0.25)
+  updates stopped early by the KL limit: 0%
+  value loss     start 0.094 -> now 2.260
+
+Health check:
+  nothing alarming detected
