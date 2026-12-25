@@ -66,7 +66,7 @@ export const api = {
   experiments: () => req<any[]>("GET", "/api/experiments"),
 };
 
-function wsUrl(path: string) {
+export function wsUrl(path: string) {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   return `${proto}://${location.host}${path}`;
 }

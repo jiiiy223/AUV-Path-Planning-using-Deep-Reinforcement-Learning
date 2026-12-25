@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from aquamarl.world.scenario import list_scenarios, load_scenario, validate
 from .sim_manager import SimulationManager
+from .single_search import single_search
 from .storage import Storage
 from .controllers import list_models
 
@@ -343,6 +344,9 @@ def export(rid: str, fmt: str = "csv"):
 
 
 # ------------------------------------------------------------------ websockets
+app.add_api_websocket_route("/ws/single-search", single_search)
+
+
 async def _ws(ws: WebSocket, ch: str):
     await ws.accept()
     hub.clients[ch].add(ws)
